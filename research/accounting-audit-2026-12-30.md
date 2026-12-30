@@ -12,7 +12,7 @@ Foi construído, em área privada, um protótipo `accounting-journal-audit` com 
 
 Durante a revisão, detectou-se que a primeira ocorrência de um identificador duplicado era inicialmente contada. A lógica foi corrigida para excluir todas as ocorrências de qualquer identificador duplicado.
 
-**Prova local:** `python3 -m unittest discover -s tests -v` — cinco testes aprovados em 30/12/2026. Casos: precisão decimal, duplicados e desequilíbrio, exclusão simétrica de duplicados, montantes inválidos, cabeçalho em falta. A prova não demonstra execução em ChatGPT, Codex ou Claude.
+**Prova local:** `python3 -m unittest discover -s tests -v` — seis testes aprovados em 30/12/2026. Casos: precisão decimal, duplicados e desequilíbrio, exclusão simétrica de duplicados, montantes inválidos, cabeçalho em falta, isolamento entre partidas e preservação do CSV de origem. A prova não demonstra execução em ChatGPT, Codex ou Claude.
 
 ## Compatibilidade a verificar
 
