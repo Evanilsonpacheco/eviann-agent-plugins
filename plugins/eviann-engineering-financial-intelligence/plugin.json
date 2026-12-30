@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eviann-engineering-financial-intelligence",
+  "version": "1.0.0",
+  "description": "Engenharia, finanças, contabilidade e fiscalidade angolana.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Eviann — Engineering & Financial Intelligence",
+        "shortDescription": "Engenharia, finanças, contabilidade e fiscalidade angolana.",
+        "category": "Productivity"
+      }
+    }
+  }
+}

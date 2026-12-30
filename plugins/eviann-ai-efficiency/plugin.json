@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eviann-ai-efficiency",
+  "version": "1.0.0",
+  "description": "Eficiência operacional e gestão de contexto.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Eviann — AI Efficiency",
+        "shortDescription": "Eficiência operacional e gestão de contexto.",
+        "category": "Productivity"
+      }
+    }
+  }
+}
