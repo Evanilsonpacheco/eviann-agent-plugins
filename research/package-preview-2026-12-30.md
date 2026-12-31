@@ -3,7 +3,7 @@
 Foram preparados dois arquivos privados com o mesmo núcleo `accounting-journal-audit`:
 
 - OpenAI Agent Plugins: `plugin.json` na raiz, `skills/accounting-journal-audit/SKILL.md` e `skills/accounting-journal-audit/scripts/audit_journal.py`.
-- Claude Code: `accounting-journal-audit/SKILL.md` e `accounting-journal-audit/scripts/audit_journal.py`.
+- Claude Code: `.claude-plugin/plugin.json` e `skills/accounting-journal-audit/` na raiz.
 
 Ambos passaram `ZipFile.testzip()`; o auditor passou seis testes unitários locais. Não houve instalação nem execução em ChatGPT, Codex, claude.ai ou Claude Code. Os arquivos contêm código experimental e permanecem fora do ramo público principal.
 
@@ -33,3 +33,9 @@ A primeira prévia para Claude era um directório de competência, e não um plu
 ## Disponibilidade de ensaio de plataforma — 31/12/2026
 
 O ambiente de execução disponibiliza `codex` com comandos `plugin add/list/marketplace/remove`; não disponibiliza o executável `claude`. A bateria Python local continua com oito testes aprovados. A ausência do Claude CLI impede um teste de instalação nessa plataforma neste ambiente; nenhuma instalação foi afirmada. O próximo ensaio deve usar uma configuração isolada do Codex e verificar que a competência aparece após importação, sem alterar a instalação pessoal.
+
+## Validação de entradas ambíguas — 31/12/2026
+
+A revisão do CSV identificou que cabeçalhos duplicados eram aceites por `csv.DictReader` e podiam substituir silenciosamente valores de uma coluna. O auditor agora rejeita cabeçalhos duplicados. O relatório JSON passou a expor `unidentified_journal_lines=true` quando existe linha inválida sem `journal_id`; nesse caso, a linha não pode ser atribuída a uma partida e os totais por partida não comprovam integralidade global. Erros de codificação UTF-8 e de escrita do relatório devolvem código 2 com erro JSON em stderr.
+
+A bateria local passou com 11 testes (`python -m unittest discover -s tests -v`). Os dois ZIPs privados foram reconstruídos com o script actualizado; ambos passaram `ZipFile.testzip()` e comparação byte a byte do script empacotado com a fonte. Esta prova continua limitada à execução local: reconhecimento e invocação por ChatGPT/Codex ou Claude/Claude Code ainda não foram demonstrados. O comando `codex plugin add` exige um marketplace configurado; a prévia privada não foi instalada no perfil pessoal.
