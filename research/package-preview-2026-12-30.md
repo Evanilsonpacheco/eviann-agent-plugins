@@ -13,3 +13,7 @@ Próxima prova: instalar num ambiente de teste para cada plataforma, invocar a c
 ## Ensaio de execução após extracção — 31/12/2026
 
 Cada ZIP foi extraído separadamente para um directório temporário. O script interno foi invocado sobre um CSV sintético de duas linhas (débito e crédito de 10,25 AOA). Em ambos os pacotes o processo devolveu código 0, `status=pass`, duas linhas válidas e diferença `0.00`. A prova confirma a localização do script e a execução local depois da extracção. Não confirma reconhecimento automático da competência pelo ChatGPT, Codex ou Claude.
+
+## Correcção de segurança de ficheiros — 31/12/2026
+
+O argumento `--output` podia apontar para o próprio CSV de origem e substituí-lo por JSON. Foi adicionado bloqueio explícito quando os caminhos resolvidos coincidem. O teste de regressão confirmou código de saída 2 e preservação integral do ficheiro original. A bateria local passou com sete testes. Os dois ZIPs privados foram reconstruídos e passaram a verificação de integridade.
