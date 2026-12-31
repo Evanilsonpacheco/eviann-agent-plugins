@@ -25,3 +25,7 @@ Partidas com uma ou mais linhas excluídas são agora assinaladas como `complete
 ## Limites de entrada — 31/12/2026
 
 O auditor lê as linhas em memória para detectar duplicações. Foram impostos limites explícitos de 10 000 000 bytes e 100 000 linhas por CSV. O oitavo teste cobre a rejeição de excesso de linhas; a bateria passou com oito testes. Os dois pacotes privados foram reconstruídos.
+
+## Correcção do formato Claude — 31/12/2026
+
+A primeira prévia para Claude era um directório de competência, e não um plugin Claude Code. A nova prévia contém `.claude-plugin/plugin.json` e `skills/accounting-journal-audit/` na raiz do ZIP. A verificação de integridade do arquivo passou; instalação efectiva no Claude Code continua por testar. Documentação: https://code.claude.com/docs/en/skills e https://code.claude.com/docs/en/plugins/install.
