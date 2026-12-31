@@ -10,3 +10,6 @@ Ambos passaram `ZipFile.testzip()`; o auditor passou seis testes unitários loca
 Fontes de formato: https://developers.openai.com/plugins/build/plugins e https://code.claude.com/docs/en/skills.
 
 Próxima prova: instalar num ambiente de teste para cada plataforma, invocar a competência com um CSV sintético, confirmar que o script é executável e comparar o relatório com os resultados esperados.
+## Ensaio de execução após extracção — 31/12/2026
+
+Cada ZIP foi extraído separadamente para um directório temporário. O script interno foi invocado sobre um CSV sintético de duas linhas (débito e crédito de 10,25 AOA). Em ambos os pacotes o processo devolveu código 0, `status=pass`, duas linhas válidas e diferença `0.00`. A prova confirma a localização do script e a execução local depois da extracção. Não confirma reconhecimento automático da competência pelo ChatGPT, Codex ou Claude.
