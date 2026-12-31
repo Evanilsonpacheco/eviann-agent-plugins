@@ -21,3 +21,7 @@ O argumento `--output` podia apontar para o próprio CSV de origem e substituí-
 ## Integridade das partidas — 31/12/2026
 
 Partidas com uma ou mais linhas excluídas são agora assinaladas como `complete=false` e listadas em `incomplete_journals`. Mesmo quando a diferença das linhas válidas é zero, a partida original não é apresentada como integralmente verificada. Sete testes locais passaram; os dois ZIPs privados foram reconstruídos.
+
+## Limites de entrada — 31/12/2026
+
+O auditor lê as linhas em memória para detectar duplicações. Foram impostos limites explícitos de 10 000 000 bytes e 100 000 linhas por CSV. O oitavo teste cobre a rejeição de excesso de linhas; a bateria passou com oito testes. Os dois pacotes privados foram reconstruídos.
