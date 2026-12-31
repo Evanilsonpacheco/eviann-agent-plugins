@@ -17,3 +17,7 @@ Cada ZIP foi extraído separadamente para um directório temporário. O script i
 ## Correcção de segurança de ficheiros — 31/12/2026
 
 O argumento `--output` podia apontar para o próprio CSV de origem e substituí-lo por JSON. Foi adicionado bloqueio explícito quando os caminhos resolvidos coincidem. O teste de regressão confirmou código de saída 2 e preservação integral do ficheiro original. A bateria local passou com sete testes. Os dois ZIPs privados foram reconstruídos e passaram a verificação de integridade.
+
+## Integridade das partidas — 31/12/2026
+
+Partidas com uma ou mais linhas excluídas são agora assinaladas como `complete=false` e listadas em `incomplete_journals`. Mesmo quando a diferença das linhas válidas é zero, a partida original não é apresentada como integralmente verificada. Sete testes locais passaram; os dois ZIPs privados foram reconstruídos.
