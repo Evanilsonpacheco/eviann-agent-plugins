@@ -29,3 +29,7 @@ O auditor lê as linhas em memória para detectar duplicações. Foram impostos 
 ## Correcção do formato Claude — 31/12/2026
 
 A primeira prévia para Claude era um directório de competência, e não um plugin Claude Code. A nova prévia contém `.claude-plugin/plugin.json` e `skills/accounting-journal-audit/` na raiz do ZIP. A verificação de integridade do arquivo passou; instalação efectiva no Claude Code continua por testar. Documentação: https://code.claude.com/docs/en/skills e https://code.claude.com/docs/en/plugins/install.
+
+## Disponibilidade de ensaio de plataforma — 31/12/2026
+
+O ambiente de execução disponibiliza `codex` com comandos `plugin add/list/marketplace/remove`; não disponibiliza o executável `claude`. A bateria Python local continua com oito testes aprovados. A ausência do Claude CLI impede um teste de instalação nessa plataforma neste ambiente; nenhuma instalação foi afirmada. O próximo ensaio deve usar uma configuração isolada do Codex e verificar que a competência aparece após importação, sem alterar a instalação pessoal.
